@@ -8,17 +8,24 @@ from conf.setting import FILE_PATH
 
 
 def get_testcase_yaml(file):
+    '''
+    重组测试用例文件
+    1.将yaml中的数据转化成python可操作对象
+    2.提取baseInfo
+    3.循环提取testCase
+    4.将每个testCae都和baseInfo组装在一起，这样便于specification_yaml(base_info, test_case)，分开传入
+    '''
     testcase_list = []
     try:
         with open(file, 'r', encoding='utf-8') as f:
-            data = yaml.safe_load(f)
+            data = yaml.safe_load(f)#安全加载ymal文件，将yaml文件转为python可操作对象（字典、列表、字符串等），具体转为什么对象，要看yaml的文本格式，有键值对--字典，有列表---列表
             if len(data) <= 1:
                 yam_data = data[0]
                 base_info = yam_data.get('baseInfo')
                 for ts in yam_data.get('testCase'):
                     param = [base_info, ts]
                     testcase_list.append(param)
-                return testcase_list
+                return testcase_list #testcase_list = [[base_info, testcase1],  [base_info, testcase2],  [base_info, testcase3]]
             else:
                 return data
     except UnicodeDecodeError:

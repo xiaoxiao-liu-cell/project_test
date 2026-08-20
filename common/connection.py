@@ -29,9 +29,9 @@ class ConnectMysql:
         }
 
         try:
-            self.conn = pymysql.connect(**mysql_conf, charset='utf8')
+            self.conn = pymysql.connect(**mysql_conf, charset='utf8')#连接数据库
             # cursor=pymysql.cursors.DictCursor,将数据库表字段显示，以key-value形式展示
-            self.cursor = self.conn.cursor(cursor=pymysql.cursors.DictCursor)
+            self.cursor = self.conn.cursor(cursor=pymysql.cursors.DictCursor)#连接数据库的游标 使用游标来执行SQL语句 获取执行结果
             logs.info("""成功连接到mysql---
             host：{host}
             port：{port}
@@ -46,11 +46,14 @@ class ConnectMysql:
             self.conn.close()
         return True
 
-    def query_all(self, sql):
+    def query_all(self, sql):#数据库查询操作
         try:
-            self.cursor.execute(sql)
-            self.conn.commit()
-            res = self.cursor.fetchall()
+            '''
+            数据库操作三部曲：
+            '''
+            self.cursor.execute(sql)#1.游标执行SQL语句
+            self.conn.commit()#连接提交事务，查操作的话，commit可以不写，但是增删改，必须写
+            res = self.cursor.fetchall()#游标获取所有的执行结果
 
             keys = ''
             values = []
@@ -77,7 +80,7 @@ class ConnectMysql:
         finally:
             self.close()
 
-    def delete(self, sql):
+    def delete(self, sql):#数据库删除操作
         try:
             self.cursor.execute(sql)
             self.conn.commit()

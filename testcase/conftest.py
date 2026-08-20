@@ -6,15 +6,18 @@ from common.recordlog import logs
 from common.connection import ConnectMysql
 
 """
+pytest.fixture的优越性:
+参数scope:设置执行的作用域
 -function：每一个函数或方法都会调用
 -class：每一个类调用一次，一个类中可以有多个方法
 -module：每一个.py文件调用一次，该文件内又有多个function和class
 -session：是多个文件调用一次，可以跨.py文件调用，每个.py文件就是module,整个会话只会运行一次
+参数autouse:自动执行机制
 -autouse：默认为false，不会自动执行，需要手动调用，为true可以自动执行，不需要调用
 - yield：前置、后置
 """
 
-
+#这三个函数都可以称为“钩子函数”，钩子函数就是在特定时机自动执行的函数
 @pytest.fixture(autouse=True)
 def start_test_and_end():
     logs.info('-------------接口测试开始--------------')

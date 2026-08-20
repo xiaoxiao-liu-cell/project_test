@@ -5,9 +5,11 @@ import hmac
 import hashlib
 import base64
 
+#测试执行完成后，自动把结果发送到钉钉群，让团队第一时间知道测试情况。
 
 def generate_sign():
     """
+
     签名计算
     把timestamp+"\n"+密钥当做签名字符串，使用HmacSHA256算法计算签名，然后进行Base64 encode，
     最后再把签名参数再进行urlEncode，得到最终的签名（需要使用UTF-8字符集）

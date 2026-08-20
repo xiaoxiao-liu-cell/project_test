@@ -6,6 +6,11 @@ def generate_module_id():
     for i in range(1, 1000):
         module_id = 'M' + str(i).zfill(2) + '_'
         yield module_id
+        '''
+        yield关键字：
+        返回多次，并记住上次的位置
+        zfill(x):字符串补零的方法，例如：zfill(3)，字符串一共有3位，1.zfill(3) = 001
+        '''
 
 
 def generate_testcase_id():

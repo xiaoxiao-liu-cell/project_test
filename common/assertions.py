@@ -6,6 +6,7 @@ import operator
 from common.recordlog import logs
 from common.connection import ConnectMysql
 
+#断言的封装
 
 class Assertions:
     """"
@@ -29,6 +30,16 @@ class Assertions:
         # 断言状态标识，0成功，其他失败
         flag = 0
         for assert_key, assert_value in value.items():
+            '''
+            .items() 是用来遍历字典的键值对的方法
+            遍历响应数据中字典的键值对，这样可以处理多个断言条件
+            value = {
+               'status_code': 200,
+               'msg': '新增成功'
+            }
+            # 第一次循环：assert_key = 'status_code', assert_value = 200
+            # 第二次循环：assert_key = 'msg', assert_value = '新增成功'
+            '''
             if assert_key == "status_code":
                 if assert_value != status_code:
                     flag += 1
@@ -37,8 +48,14 @@ class Assertions:
                     logs.error("contains断言失败：接口返回码【%s】不等于【%s】" % (status_code, assert_value))
             else:
                 resp_list = jsonpath.jsonpath(response, "$..%s" % assert_key)
+                '''
+                使用jsonpath.jsonpath()
+                从 JSON 数据response中提取值
+                "$..%s" % assert_key:在整个 JSON 中递归查找所有叫 assert_key 的字段
+                resp_list:查找到的assert_key的所有值 列表形式
+                '''
                 if isinstance(resp_list[0], str):
-                    resp_list = ''.join(resp_list)
+                    resp_list = ''.join(resp_list) #用空字符连接，将列表中的所有字符串拼接成一个字符串
                 if resp_list:
                     assert_value = None if assert_value.upper() == 'NONE' else assert_value
                     if assert_value in resp_list:
@@ -58,12 +75,15 @@ class Assertions:
         :return:
         """
         flag = 0
+        '''
         if isinstance(actual_results, dict) and isinstance(expected_results, dict):
             # 找出实际结果与预期结果共同的key
-            common_keys = list(expected_results.keys() & actual_results.keys())[0]
+            # 1.expected_results.keys() 就是获取字典中所有的键
+            # 2.& 取交集
+            common_keys = list(expected_results.keys() & actual_results.keys())
             # 根据相同的key去实际结果中获取，并重新生成一个实际结果的字典
             new_actual_results = {common_keys: actual_results[common_keys]}
-            eq_assert = operator.eq(new_actual_results, expected_results)
+            eq_assert = operator.eq(new_actual_results, expected_results)#operator.eq() 是比较两个对象是否相等 返回结果：Ture/Flase
             if eq_assert:
                 logs.info(f"相等断言成功：接口实际结果：{new_actual_results}，等于预期结果：" + str(expected_results))
                 allure.attach(f"预期结果：{str(expected_results)}\n实际结果：{new_actual_results}", '相等断言结果：成功',
@@ -72,6 +92,21 @@ class Assertions:
                 flag += 1
                 logs.error(f"相等断言失败：接口实际结果{new_actual_results}，不等于预期结果：" + str(expected_results))
                 allure.attach(f"预期结果：{str(expected_results)}\n实际结果：{new_actual_results}", '相等断言结果：失败',
+                              attachment_type=allure.attachment_type.TEXT)
+        else:
+            raise TypeError('相等断言--类型错误，预期结果和接口实际响应结果必须为字典类型！')       
+        '''
+        if isinstance(actual_results, dict) and isinstance(expected_results, dict):
+            common_keys = list(expected_results.keys() & actual_results.keys())
+            for key in common_keys:
+                if operator.eq(actual_results[key], expected_results[key]):
+                    logs.info(f"相等断言成功：接口实际结果：{actual_results[key]}，等于预期结果：" + str(expected_results[key]))
+                    allure.attach(f"预期结果：{str(expected_results[key])}\n实际结果：{actual_results[key]}", '相等断言结果：成功',
+                              attachment_type=allure.attachment_type.TEXT)
+                else:
+                    flag += 1
+                    logs.error(f"相等断言失败：接口实际结果{actual_results[key]}，不等于预期结果：" + str(expected_results[key]))
+                    allure.attach(f"预期结果：{str(expected_results[key])}\n实际结果：{actual_results[key]}", '相等断言结果：失败',
                               attachment_type=allure.attachment_type.TEXT)
         else:
             raise TypeError('相等断言--类型错误，预期结果和接口实际响应结果必须为字典类型！')
@@ -87,18 +122,16 @@ class Assertions:
         flag = 0
         if isinstance(actual_results, dict) and isinstance(expected_results, dict):
             # 找出实际结果与预期结果共同的key
-            common_keys = list(expected_results.keys() & actual_results.keys())[0]
-            # 根据相同的key去实际结果中获取，并重新生成一个实际结果的字典
-            new_actual_results = {common_keys: actual_results[common_keys]}
-            eq_assert = operator.ne(new_actual_results, expected_results)
-            if eq_assert:
-                logs.info(f"不相等断言成功：接口实际结果：{new_actual_results}，不等于预期结果：" + str(expected_results))
-                allure.attach(f"预期结果：{str(expected_results)}\n实际结果：{new_actual_results}", '不相等断言结果：成功',
+            common_keys = list(expected_results.keys() & actual_results.keys())
+            for key in common_keys:
+                if operator.ne(actual_results[key], expected_results[key]):
+                    logs.info(f"不相等断言成功：接口实际结果：{actual_results[key]}，不等于预期结果：" + str(expected_results[key]))
+                    allure.attach(f"预期结果：{str(expected_results[key])}\n实际结果：{actual_results[key]}", '不相等断言结果：成功',
                               attachment_type=allure.attachment_type.TEXT)
-            else:
-                flag += 1
-                logs.error(f"不相等断言失败：接口实际结果{new_actual_results}，等于预期结果：" + str(expected_results))
-                allure.attach(f"预期结果：{str(expected_results)}\n实际结果：{new_actual_results}", '不相等断言结果：失败',
+                else:
+                    flag += 1
+                    logs.error(f"不相等断言失败：接口实际结果{actual_results[key]}，等于预期结果：" + str(expected_results[key]))
+                    allure.attach(f"预期结果：{str(expected_results[key])}\n实际结果：{actual_results[key]}", '不相等断言结果：失败',
                               attachment_type=allure.attachment_type.TEXT)
         else:
             raise TypeError('不相等断言--类型错误，预期结果和接口实际响应结果必须为字典类型！')
@@ -112,6 +145,7 @@ class Assertions:
         :return: 返回标识,0表示测试通过，非0则测试失败
         """
         flag = 0
+        '''
         try:
             exp_key = list(expected_results.keys())[0]
             if exp_key in actual_results:
@@ -122,6 +156,22 @@ class Assertions:
                 else:
                     flag += 1
                     logs.error("响应结果任意值断言失败")
+        except Exception as e:
+            logs.error(e)
+            raise
+        '''
+        try:
+            for exp_key,exp_value in expected_results.items():
+
+                if exp_key in actual_results:
+                    act_value = actual_results[exp_key]
+                    rv_assert = operator.eq(act_value, exp_value)
+                    if rv_assert:
+                        logs.info("响应结果任意值断言成功")
+                    else:
+                        flag += 1
+                        logs.error("响应结果任意值断言失败")
+
         except Exception as e:
             logs.error(e)
             raise
@@ -150,6 +200,8 @@ class Assertions:
         flag = 0
         conn = ConnectMysql()
         db_value = conn.query_all(expected_results)
+        #query_all() 执行查询语句的
+        #db_value 就是执行 SQL 查询后，从数据库查到的数据
         if db_value is not None:
             logs.info("数据库断言成功")
         else:
@@ -159,6 +211,7 @@ class Assertions:
 
     def assert_result(self, expected, response, status_code):
         """
+        代码遍历 expected（YAML 中的 validation 内容），根据 key 的名字来决定调用哪个断言方法：
         断言，通过断言all_flag标记，all_flag==0表示测试通过，否则为失败
         :param expected: 预期结果
         :param response: 实际响应结果

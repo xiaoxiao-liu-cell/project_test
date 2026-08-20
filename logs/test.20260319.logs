@@ -15244,3 +15244,5 @@ INFO - 2026-03-19 14:30:52,111 - sendrequest.py:108 -[sendrequest:send_request] 
 </html>
 
 ERROR - 2026-03-19 14:30:52,116 - conftest.py:32 -[conftest:system_login] - 登录接口出现异常，导致后续接口无法继续运行，请检查程序！，Expecting value: line 1 column 1 (char 0)
+ERROR - 2026-03-19 17:30:15,294 - readyaml.py:27 -[readyaml:get_testcase_yaml] - [D:\test_learning\Test-Automation-Framework-main/LoginAPI/login.yaml]文件未找到，请检查路径是否正确
+ERROR - 2026-03-19 17:33:40,719 - readyaml.py:27 -[readyaml:get_testcase_yaml] - [D:\test_learning\Test-Automation-Framework-main/LoginAPI/login_dw.yaml]文件未找到，请检查路径是否正确

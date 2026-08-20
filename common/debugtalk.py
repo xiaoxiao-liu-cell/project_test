@@ -23,17 +23,17 @@ class DebugTalk:
         """
         获取extract.yaml数据，首先判断randoms是否为数字类型，如果不是就获取下一个node节点的数据
         :param node_name: extract.yaml文件中的key值
-        :param randoms: int类型，0：随机读取；-1：读取全部，返回字符串形式；-2：读取全部，返回列表形式；其他根据列表索引取值，取第一个值为1，第二个为2，以此类推;
+        :param randoms: 从多个值中，按照什么规则取，规则如下：int类型，0：随机读取；-1：读取全部，返回字符串形式；-2：读取全部，返回列表形式；其他根据列表索引取值，取第一个值为1，第二个为2，以此类推;
         :return:
         """
         data = self.read.get_extract_yaml(node_name)
         if randoms is not None and bool(re.compile(r'^[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?$').match(randoms)):
             randoms = int(randoms)
             data_value = {
-                randoms: self.get_extract_order_data(data, randoms),
-                0: random.choice(data),
-                -1: ','.join(data),
-                -2: ','.join(data).split(','),
+                randoms: self.get_extract_order_data(data, randoms),#按照顺序取第N个
+                0: random.choice(data), #随机取
+                -1: ','.join(data),#全部拼接成字符串
+                -2: ','.join(data).split(','),#全部转成列表
             }
             data = data_value[randoms]
         else:

@@ -9,7 +9,10 @@ from common.recordlog import logs
 
 
 class OperationConfig:
-    """封装读取*.ini配置文件模块"""
+    """
+    封装读取*.ini配置文件模块
+    封装读取的config.ini文件的操作，让后续使用host、redis等更加方便
+    """
 
     def __init__(self, filepath=None):
 
@@ -18,7 +21,7 @@ class OperationConfig:
         else:
             self.__filepath = filepath
 
-        self.conf = configparser.ConfigParser()
+        self.conf = configparser.ConfigParser()#创建python内置的 读取和写入.ini格式的配置文件
         try:
             self.conf.read(self.__filepath, encoding='utf-8')
         except Exception as e:
@@ -37,12 +40,13 @@ class OperationConfig:
 
     def get_section_for_data(self, section, option):
         """
-        :param section: ini文件头部值
+        从配置文件中获取section值
+        :param section: ini文件头部值（api_envi,MYSQL,REDIS等）
         :param option:头部值下面的选项
         :return:
         """
         try:
-            values = self.conf.get(section, option)
+            values = self.conf.get(section, option)#返回对应section头的配置信息 value字符串格式
             return values
         except Exception as e:
             logs.error(str(traceback.format_exc()))

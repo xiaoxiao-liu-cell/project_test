@@ -8,7 +8,14 @@ from base.generateId import m_id, c_id
 
 @allure.feature(next(m_id) + '用户管理模块（单接口）')
 class TestUserManager:
-
+    """
+        next(迭代器):Python内置函数，用于从迭代器中获取下一个元素
+        c_id:就是迭代器
+        那迭代器怎么创建的？
+        1.iter(列表/数组)
+        2.yield 返回值就是一个迭代器 这里就是使用的这个方法
+        装饰器后不能紧跟多行注释，必须紧跟函数定义
+    """
     # 场景，allure报告的目录结构
     @allure.story(next(c_id) + "新增用户")
     # 测试用例执行顺序设置
