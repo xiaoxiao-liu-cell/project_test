@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="0939ddbe-7cd1-4c47-a94a-d506dde14beb" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/base/apiutil.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/apiutil.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/base/generateId.py" beforeDir="false" afterPath="$PROJECT_DIR$/base/generateId.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/assertions.py" beforeDir="false" afterPath="$PROJECT_DIR$/common/assertions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/connection.py" beforeDir="false" afterPath="$PROJECT_DIR$/common/connection.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/debugtalk.py" beforeDir="false" afterPath="$PROJECT_DIR$/common/debugtalk.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/dingRobot.py" beforeDir="false" afterPath="$PROJECT_DIR$/common/dingRobot.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/readyaml.py" beforeDir="false" afterPath="$PROJECT_DIR$/common/readyaml.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/common/sendrequest.py" beforeDir="false" afterPath="$PROJECT_DIR$/common/sendrequest.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/conf/operationConfig.py" beforeDir="false" afterPath="$PROJECT_DIR$/conf/operationConfig.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/extract.yaml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/logs/test.20260319.logs" beforeDir="false" afterPath="$PROJECT_DIR$/logs/test.20260319.logs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/mock_server/api_server/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/mock_server/api_server/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/report/results.xml" beforeDir="false" afterPath="$PROJECT_DIR$/report/results.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testcase/Single interface/test_debug_api.py" beforeDir="false" afterPath="$PROJECT_DIR$/testcase/Single interface/test_debug_api.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/testcase/conftest.py" beforeDir="false" afterPath="$PROJECT_DIR$/testcase/conftest.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1
+}]]></component>
+  <component name="ProjectId" id="3B6vkK3r93CQMjaFw2ZPOwUCyvJ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "Python 测试.pytest (test_debug_api.py 内).executor": "Run",
+    "Python.apiutil.executor": "Run",
+    "Python.run.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "git-widget-placeholder": "master",
+    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-f2b7a9f6281b-6e1f45a539f7-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.29346.142" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="0939ddbe-7cd1-4c47-a94a-d506dde14beb" name="更改" comment="" />
+      <created>1773822475861</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1773822475861</updated>
+    </task>
+    <servers />
+  </component>
+</project>

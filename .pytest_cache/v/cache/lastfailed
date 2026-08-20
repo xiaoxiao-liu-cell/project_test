@@ -1,0 +1,22 @@
+{
+  "testcase/ProductManager/test_productList.py::TestLogin::test_get_product_list[base_info0-testcase0]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_add_user[base_info0-testcase0]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_add_user[base_info1-testcase1]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_add_user[base_info2-testcase2]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_add_user[base_info3-testcase3]": true,
+  "testcase/ProductManager/test_productList.py::TestLogin::test_get_product_detail[base_info0-testcase0]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_update_user[base_info0-testcase0]": true,
+  "testcase/ProductManager/test_productList.py::TestLogin::test_commit_order[base_info0-testcase0]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_delete_user[base_info0-testcase0]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_delete_user[base_info1-testcase1]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_delete_user[base_info2-testcase2]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_delete_user[base_info3-testcase3]": true,
+  "testcase/ProductManager/test_productList.py::TestLogin::test_order_pay[base_info0-testcase0]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager::test_query_user[base_info0-testcase0]": true,
+  "testcase/Business interface/test_business_scenario.py::TestEBusinessScenario::test_business_scenario[case_info0]": true,
+  "testcase/Business interface/test_business_scenario.py::TestEBusinessScenario::test_business_scenario[case_info1]": true,
+  "testcase/Business interface/test_business_scenario.py::TestEBusinessScenario::test_business_scenario[case_info2]": true,
+  "testcase/Business interface/test_business_scenario.py::TestEBusinessScenario::test_business_scenario[case_info3]": true,
+  "testcase/Business interface/test_business_scenario.py::TestEBusinessScenario::test_business_scenario[case_info4]": true,
+  "testcase/Single interface/test_debug_api.py::TestUserManager": true
+}
